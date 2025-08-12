@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ciclo celular - Plataforma Educativa del Ciclo Celular</title>
+    <meta name="description" content="Plataforma educativa interactiva para aprender el ciclo celular dirigida a estudiantes de ciencias de la salud y biológicas">
+    <meta name="keywords" content="ciclo celular, biología celular, educación, mitosis, meiosis, interfase">
+    <meta property="og:title" content="Ciclo celular - Plataforma Educativa del Ciclo Celular">
+    <meta property="og:description" content="Aprende el ciclo celular de manera interactiva">
+    <meta name="twitter:title" content="Ciclo celular - Plataforma Educativa del Ciclo Celular">
+    <meta name="twitter:description" content="Aprende el ciclo celular de manera interactiva">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Predefined Tailwind CSS, use it as needed, or update base on your -->
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #f1f5f9;
+            --accent-color: #10b981;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all duration-200 shadow-md;
+        }
+        
+        .btn-secondary {
+            @apply bg-[var(--secondary-color)] text-[var(--primary-color)] px-6 py-3 rounded-lg font-medium hover:bg-opacity-80 transition-all duration-200 border border-[var(--border-color)];
+        }
+        
+        .card {
+            @apply bg-white rounded-xl shadow-lg border border-[var(--border-color)] p-6;
+        }
+        
+        .module-card {
+            @apply bg-white rounded-lg shadow-md border border-[var(--border-color)] p-4 hover:shadow-lg transition-all duration-200 cursor-pointer;
+        }
+    }
+
+    @layer utilities {
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+    }
+    </style>
+
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel" src="utils/moduleData.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/WelcomePageGuide.js"></script>
+    <script type="text/babel" src="components/WelcomePageCredits.js"></script>
+    <script type="text/babel" src="components/WelcomePage.js"></script>
+    <script type="text/babel" src="components/IntroductionPage.js"></script>
+    <script type="text/babel" src="components/ModulesPage.js"></script>
+    <script type="text/babel" src="components/ModuleDetailPage.js"></script>
+    <script type="text/babel" src="components/ExerciseSection.js"></script>
+    <script type="text/babel" src="components/CriticalThinkingSection.js"></script>
+    <script type="text/babel" src="components/ShareModal.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>

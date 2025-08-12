@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contenido - El Ciclo del Carbono</title>
+    <meta name="description" content="Contenido detallado del ciclo del carbono">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #065f46;
+            --accent-color: #10b981;
+            --background-color: #f0fdf4;
+            --text-primary: #064e3b;
+            --text-secondary: #374151;
+            --border-color: #d1fae5;
+        }
+    }
+
+    @layer base {
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg font-medium hover:bg-[var(--secondary-color)] transition-colors duration-200;
+        }
+        
+        .card {
+            @apply bg-white rounded-xl shadow-lg border border-[var(--border-color)] p-6;
+        }
+        
+        .tab-button {
+            @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+        }
+        
+        .tab-active {
+            @apply bg-[var(--primary-color)] text-white;
+        }
+        
+        .tab-inactive {
+            @apply bg-gray-100 text-[var(--text-secondary)] hover:bg-gray-200;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    
+    <script src="utils/database-stubs.js"></script>
+    <script type="text/babel" src="components/Navigation.js"></script>
+    <script type="text/babel" src="components/VisionGeneralTab.js"></script>
+    <script type="text/babel" src="components/MapaFlujosTab.js"></script>
+    <script type="text/babel" src="components/EjerciciosTab.js"></script>
+    <script type="text/babel" src="components/CasosAmbientalesTab.js"></script>
+    <script type="text/babel" src="components/PensamientoCriticoTab.js"></script>
+    <script type="text/babel" src="components/MisNotasTab.js"></script>
+    <script type="text/babel" src="components/TabContent.js"></script>
+    <script type="text/babel" src="contenido-app.js"></script>
+</body>
+</html>

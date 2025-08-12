@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bioestadística - Juego Interactivo</title>
+    <meta name="description" content="Juego interactivo de quiz sobre bioestadística para estudiantes universitarios">
+    <meta name="keywords" content="bioestadística, quiz, educación, estadística, medicina">
+    <meta property="og:title" content="Quiz Bioestadística - Juego Interactivo">
+    <meta property="og:description" content="Juego interactivo de quiz sobre bioestadística para estudiantes universitarios">
+    <meta name="twitter:title" content="Quiz Bioestadística - Juego Interactivo">
+    <meta name="twitter:description" content="Juego interactivo de quiz sobre bioestadística para estudiantes universitarios">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        // Initialize global functions with fallbacks to prevent bind errors
+        (function() {
+            const fallbackFunctions = {
+                trickleCreateObject: function() { 
+                    return Promise.reject(new Error('Database not available')); 
+                },
+                trickleUpdateObject: function() { 
+                    return Promise.reject(new Error('Database not available')); 
+                },
+                trickleGetObject: function() { 
+                    return Promise.reject(new Error('Database not available')); 
+                },
+                trickleListObjects: function() { 
+                    return Promise.resolve({items: [], nextPageToken: null}); 
+                },
+                trickleDeleteObject: function() { 
+                    return Promise.reject(new Error('Database not available')); 
+                },
+                invokeAIAgent: function() { 
+                    return Promise.resolve('AI no disponible en este momento.'); 
+                }
+            };
+
+            Object.keys(fallbackFunctions).forEach(function(key) {
+                if (typeof window[key] === 'undefined') {
+                    window[key] = fallbackFunctions[key];
+                }
+            });
+        })();
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Predefined Tailwind CSS, use it as needed, or update base on your -->
+    <style type="text/tailwindcss">
+    @layer theme {
+        /* Define custom theme values like colors, spacing, fonts, etc. */
+    }
+
+    @layer base {
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    }
+
+    @layer components {
+        .quiz-button {
+            @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 transform hover:scale-105;
+        }
+        
+        .option-button {
+            @apply w-full p-4 text-left rounded-lg border-2 transition-all duration-200 hover:bg-blue-50;
+        }
+        
+        .correct-answer {
+            @apply bg-green-100 border-green-500 text-green-800;
+        }
+        
+        .wrong-answer {
+            @apply bg-red-100 border-red-500 text-red-800;
+        }
+        
+        .lifeline-button {
+            @apply px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 disabled:opacity-50 disabled:cursor-not-allowed;
+        }
+    }
+
+    @layer utilities {
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="data/questions.js"></script>
+    <script type="text/babel" src="components/CreditsPage.js"></script>
+    <script type="text/babel" src="components/PlayerLogin.js"></script>
+    <script type="text/babel" src="components/GameHeader.js"></script>
+    <script type="text/babel" src="components/Question.js"></script>
+    <script type="text/babel" src="components/Lifelines.js"></script>
+    <script type="text/babel" src="components/Feedback.js"></script>
+    <script type="text/babel" src="components/GameOver.js"></script>
+    <script type="text/babel" src="components/LiveResults.js"></script>
+    <script type="text/babel" src="components/Leaderboard.js"></script>
+    <script type="text/babel" src="components/CompetitionMode.js"></script>
+    <script type="text/babel" src="components/PedagogicalAnalysis.js"></script>
+    <script type="text/babel" src="components/GameConfiguration.js"></script>
+    <script type="text/babel" src="components/ContentManagement.js"></script>
+    <script type="text/babel" src="components/DataExport.js"></script>
+    <script type="text/babel" src="components/AdminButton.js"></script>
+    <script type="text/babel" src="components/AdminModal.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
